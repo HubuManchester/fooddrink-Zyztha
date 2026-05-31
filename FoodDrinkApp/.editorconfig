@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "title": "DeepSeek V4",
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "apiBase": "https://api.deepseek.com/v1",
+      "apiKey": "sk-cecbb9af7f8c42959e5151e36b30fa15"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "DeepSeek Coder",
+    "provider": "openai",
+    "model": "deepseek-coder",
+    "apiBase": "https://api.deepseek.com/v1",
+    "apiKey": "sk-cecbb9af7f8c42959e5151e36b30fa15"
+  },
+  "allowAnonymousTelemetry": false
+}

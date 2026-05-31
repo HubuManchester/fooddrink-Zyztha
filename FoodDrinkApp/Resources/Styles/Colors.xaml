@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Brand palette – warm green / amber / stone -->
+    <Color x:Key="Primary">#2D6A4F</Color>
+    <Color x:Key="PrimaryDark">#1B4332</Color>
+    <Color x:Key="Secondary">#E09F3E</Color>
+    <Color x:Key="Tertiary">#9C6644</Color>
+
+    <Color x:Key="BackgroundLight">#FEFAE0</Color>
+    <Color x:Key="BackgroundDark">#111A13</Color>
+    <Color x:Key="CardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="CardBackgroundDark">#1C2A1E</Color>
+
+    <Color x:Key="TextLight">#1A1A1A</Color>
+    <Color x:Key="TextDark">#F0F0F0</Color>
+    <Color x:Key="TextSecondaryLight">#5A6B5A</Color>
+    <Color x:Key="TextSecondaryDark">#A0B4A0</Color>
+
+    <Color x:Key="Accent">#E09F3E</Color>
+    <Color x:Key="Error">#D62828</Color>
+    <Color x:Key="Success">#52B788</Color>
+    <Color x:Key="Warning">#F4A261</Color>
+</ResourceDictionary>

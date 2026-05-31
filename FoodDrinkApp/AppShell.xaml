@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FoodDrinkApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FoodDrinkApp"
+    Title="NutriBite"
+    FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}"
+    Shell.ForegroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}"
+    Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}">
+
+    <TabBar>
+        <ShellContent Title="Recipes"
+                      Icon="icon_recipes.png"
+                      ContentTemplate="{DataTemplate local:MainPage}"
+                      Route="MainPage" />
+        <ShellContent Title="Hardware"
+                      Icon="icon_hardware.png"
+                      ContentTemplate="{DataTemplate local:HardwarePage}"
+                      Route="HardwarePage" />
+        <ShellContent Title="Settings"
+                      Icon="icon_settings.png"
+                      ContentTemplate="{DataTemplate local:SettingsPage}"
+                      Route="SettingsPage" />
+    </TabBar>
+</Shell>

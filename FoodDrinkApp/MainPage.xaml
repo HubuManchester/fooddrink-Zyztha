@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FoodDrinkApp.Models"
+             x:Class="FoodDrinkApp.MainPage"
+             Title="NutriBite">
+    <Grid RowDefinitions="Auto,*">
+        <Grid.Background>
+            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+        </Grid.Background>
+
+        <!-- Header -->
+        <Border StrokeThickness="0"
+                BackgroundColor="{StaticResource Primary}"
+                Padding="20,18,20,16">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,24,24" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#33000000" Offset="0,4" Radius="10" />
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="NutriBite"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalTextAlignment="Center"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Border Grid.Column="1"
+                            BackgroundColor="#33FFFFFF"
+                            StrokeThickness="0"
+                            Padding="10,6">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Label Text="Today"
+                               FontSize="12"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+                </Grid>
+                <Label Text="Your daily food &amp; drink tracker"
+                       FontSize="14"
+                       TextColor="#D0E8D0" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+                    <Border StrokeThickness="0" BackgroundColor="White" Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+                        <SearchBar x:Name="SearchFoodBar"
+                                   Placeholder="Search recipes..."
+                                   TextChanged="OnSearchTextChanged"
+                                   SearchButtonPressed="OnSearchButtonPressed"
+                                   TextColor="#212529"
+                                   PlaceholderColor="#6C757D"
+                                   BackgroundColor="Transparent" />
+                    </Border>
+                    <Button Grid.Column="1"
+                            Text="+"
+                            BackgroundColor="{StaticResource Secondary}"
+                            TextColor="White"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            CornerRadius="28"
+                            WidthRequest="48"
+                            HeightRequest="48"
+                            Padding="0"
+                            Clicked="OnAddClicked"
+                            SemanticProperties.Hint="Add new recipe" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Recipe grid -->
+        <RefreshView Grid.Row="1" x:Name="FoodRefreshView" Refreshing="OnRefreshing">
+            <CollectionView x:Name="FoodCollection"
+                            SelectionMode="None"
+                            EmptyView="No recipes found"
+                            Margin="14,12,14,18">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:FoodItem">
+                        <Grid Margin="5,6">
+                            <!-- Delete background layer -->
+                            <Border StrokeThickness="0"
+                                    BackgroundColor="{StaticResource Error}"
+                                    Padding="0"
+                                    HorizontalOptions="End"
+                                    WidthRequest="90">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Label Text="Delete"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       VerticalOptions="Center"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+
+                            <!-- Swipe card layer -->
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="Close">
+                                        <SwipeItem BackgroundColor="Transparent"
+                                                   CommandParameter="{Binding Id}"
+                                                   Invoked="OnSwipeDelete" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBackgroundLight}, Dark={StaticResource CardBackgroundDark}}"
+                                        Padding="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14" />
+                                    </Border.StrokeShape>
+                                    <Border.Shadow>
+                                        <Shadow Brush="#18000000" Offset="0,3" Radius="6" />
+                                    </Border.Shadow>
+                                    <VerticalStackLayout>
+                                        <Border HeightRequest="100"
+                                                BackgroundColor="{StaticResource PrimaryDark}"
+                                                StrokeThickness="0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="14,14,0,0" />
+                                            </Border.StrokeShape>
+                                            <Label Text="🍽️" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Padding="12,10,12,12" Spacing="4">
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation"
+                                                   TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                                            <Border BackgroundColor="{StaticResource Secondary}"
+                                                    StrokeThickness="0"
+                                                    Padding="8,3"
+                                                    HorizontalOptions="Start">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="8" />
+                                                </Border.StrokeShape>
+                                                <Label Text="{Binding Category}"
+                                                       FontSize="10"
+                                                       TextColor="White"
+                                                       FontAttributes="Bold" />
+                                            </Border>
+                                            <Label Text="{Binding CaloriesLabel}"
+                                                   FontSize="12"
+                                                   TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}"
+                                                   LineBreakMode="TailTruncation"
+                                                   Margin="0,2,0,0" />
+                                            <Button Text="Details >"
+                                                    BackgroundColor="Transparent"
+                                                    BorderColor="{StaticResource Primary}"
+                                                    BorderWidth="1"
+                                                    TextColor="{StaticResource Primary}"
+                                                    CornerRadius="16"
+                                                    Padding="0,6"
+                                                    FontSize="12"
+                                                    FontAttributes="Bold"
+                                                    CommandParameter="{Binding Id}"
+                                                    Clicked="OnDetailsClicked" />
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </SwipeView>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

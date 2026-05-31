@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FoodDrinkApp.AddItemPage"
+             Title="Add Record">
+    <Grid RowDefinitions="Auto,*">
+        <Grid.Background>
+            <SolidColorBrush Color="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+        </Grid.Background>
+
+        <!-- Header -->
+        <Border StrokeThickness="0"
+                BackgroundColor="{StaticResource PrimaryDark}"
+                Padding="20,18,20,16">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,24,24" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#33000000" Offset="0,4" Radius="10" />
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="4">
+                <Label Text="New recipe"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Record a meal worth remembering"
+                       FontSize="14"
+                       TextColor="#B0C8B0" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,14,16,20" Spacing="14">
+
+                <Border StrokeThickness="0"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBackgroundLight}, Dark={StaticResource CardBackgroundDark}}"
+                        Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#18000000" Offset="0,3" Radius="6" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Basic information"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Entry x:Name="NameEntry"
+                               Placeholder="Food or drink name *"
+                               PlaceholderColor="{StaticResource TextSecondaryLight}"
+                               SemanticProperties.Hint="Required food or drink name" />
+                        <Picker x:Name="CategoryPicker"
+                                Title="Select category *"
+                                TitleColor="{StaticResource TextSecondaryLight}"
+                                TextColor="{AppThemeBinding Light=#1A1A1A, Dark=#F0F0F0}"
+                                SemanticProperties.Hint="Required category">
+                            <Picker.Items>
+                                <x:String>Breakfast</x:String>
+                                <x:String>Lunch</x:String>
+                                <x:String>Dinner</x:String>
+                                <x:String>Snack</x:String>
+                                <x:String>Drink</x:String>
+                            </Picker.Items>
+                        </Picker>
+                        <Editor x:Name="DescriptionEditor"
+                                Placeholder="Description, ingredients, flavour, or context *"
+                                PlaceholderColor="{StaticResource TextSecondaryLight}"
+                                AutoSize="TextChanges"
+                                HeightRequest="100"
+                                SemanticProperties.Hint="Describe this food or drink" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StrokeThickness="0"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource CardBackgroundLight}, Dark={StaticResource CardBackgroundDark}}"
+                        Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#18000000" Offset="0,3" Radius="6" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Nutrition data"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Secondary}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Entry x:Name="CaloriesEntry"
+                                   Placeholder="Calories (kcal) *"
+                                   PlaceholderColor="{StaticResource TextSecondaryLight}"
+                                   Keyboard="Numeric"
+                                   SemanticProperties.Hint="Required calories as a number" />
+                            <Entry x:Name="ProteinEntry"
+                                   Grid.Column="1"
+                                   Placeholder="Protein (g)"
+                                   PlaceholderColor="{StaticResource TextSecondaryLight}"
+                                   Keyboard="Numeric" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Entry x:Name="CarbsEntry"
+                                   Placeholder="Carbs (g)"
+                                   PlaceholderColor="{StaticResource TextSecondaryLight}"
+                                   Keyboard="Numeric" />
+                            <Entry x:Name="FatEntry"
+                                   Grid.Column="1"
+                                   Placeholder="Fat (g)"
+                                   PlaceholderColor="{StaticResource TextSecondaryLight}"
+                                   Keyboard="Numeric" />
+                        </Grid>
+                        <Entry x:Name="AllergyEntry"
+                               Placeholder="Allergy note or dietary restriction"
+                               PlaceholderColor="{StaticResource TextSecondaryLight}"
+                               SemanticProperties.Hint="Enter allergy or dietary information" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Validation -->
+                <Border x:Name="ValidationPanel"
+                        IsVisible="False"
+                        StrokeThickness="0"
+                        BackgroundColor="#FFF0E8"
+                        Padding="14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label x:Name="ValidationLabel"
+                           TextColor="{StaticResource Error}"
+                           FontAttributes="Bold"
+                           FontSize="14" />
+                </Border>
+
+                <Button Text="Save record"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Clicked="OnSaveClicked"
+                        SemanticProperties.Hint="Validate and save this record" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
