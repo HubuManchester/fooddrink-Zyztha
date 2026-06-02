@@ -103,4 +103,35 @@ public partial class FoodDetailPage : ContentPage
             DetailStatusLabel.Text = "Vibration not available.";
         }
     }
+
+    private async void OnTakePhotoClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (!MediaPicker.Default.IsCaptureSupported)
+            {
+                DetailStatusLabel.Text = "This device does not support camera capture.";
+                return;
+            }
+
+            var photo = await MediaPicker.Default.CapturePhotoAsync();
+            if (photo is null) return;
+
+            await using var stream = await photo.OpenReadAsync();
+            using var memoryStream = new MemoryStream();
+            await stream.CopyToAsync(memoryStream);
+            var imageBytes = memoryStream.ToArray();
+            DetailPhotoPreview.Source = ImageSource.FromStream(() => new MemoryStream(imageBytes));
+            DetailStatusLabel.Text = "Photo captured.";
+            HapticFeedback.Default.Perform(HapticFeedbackType.Click);
+        }
+        catch (PermissionException)
+        {
+            DetailStatusLabel.Text = "Camera permission denied.";
+        }
+        catch (Exception ex)
+        {
+            DetailStatusLabel.Text = $"Camera error: {ex.Message}";
+        }
+    }
 }

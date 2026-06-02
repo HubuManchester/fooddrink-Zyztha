@@ -5,6 +5,8 @@ namespace FoodDrinkApp;
 
 public partial class AddItemPage : ContentPage
 {
+    private byte[]? capturedPhotoBytes;
+
     public AddItemPage()
     {
         InitializeComponent();
@@ -24,6 +26,36 @@ public partial class AddItemPage : ContentPage
     {
         base.OnDisappearing();
         MessagingCenter.Unsubscribe<Page>(this, AccessibilityService.FontScaleChangedMessage);
+    }
+
+    private async void OnTakePhotoClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (!MediaPicker.Default.IsCaptureSupported)
+            {
+                ShowValidation("This device does not support camera capture.");
+                return;
+            }
+
+            var photo = await MediaPicker.Default.CapturePhotoAsync();
+            if (photo is null) return;
+
+            await using var stream = await photo.OpenReadAsync();
+            using var memoryStream = new MemoryStream();
+            await stream.CopyToAsync(memoryStream);
+            capturedPhotoBytes = memoryStream.ToArray();
+            AddPhotoPreview.Source = ImageSource.FromStream(() => new MemoryStream(capturedPhotoBytes));
+            HapticFeedback.Default.Perform(HapticFeedbackType.Click);
+        }
+        catch (PermissionException)
+        {
+            ShowValidation("Camera permission denied. Enable camera access in device settings.");
+        }
+        catch (Exception ex)
+        {
+            ShowValidation($"Camera error: {ex.Message}");
+        }
     }
 
     private async void OnSaveClicked(object? sender, EventArgs e)
